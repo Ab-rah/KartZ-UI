@@ -2,6 +2,8 @@
 
 The customer- and seller-facing web front end for the KartZ commerce platform: browse and search products, manage a cart, check out, view orders, and (as a seller) add and manage products. It talks to the KartZ Django REST API over JWT-authenticated requests.
 
+![KartZ storefront home page](docs/screenshot.png)
+
 > Live demo: https://kart-z-ui.vercel.app/
 
 ## Features

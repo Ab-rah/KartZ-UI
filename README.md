@@ -6,6 +6,8 @@ The customer- and seller-facing web front end for the KartZ commerce platform: b
 
 > Live demo: https://kart-z-ui.vercel.app/
 
+[Project guide and source map](./project.md)
+
 ## Features
 
 - **Storefront** — product catalogue with category filtering and search, product cards with wishlist toggling.
@@ -18,7 +20,7 @@ The customer- and seller-facing web front end for the KartZ commerce platform: b
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     B[Browser] --> NX[Next.js App Router pages]
     NX --> CTX[CartContext]
     NX --> AX[Axios client<br/>JWT + refresh interceptor]
@@ -26,6 +28,20 @@ flowchart LR
     AX --> API[KartZ Commerce API<br/>Django REST + SimpleJWT]
     AX -.-> LS[(localStorage tokens)]
 ```
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Browse the catalogue"]) --> B["Choose a task"]
+    B --> C{"Managing inventory?"}
+    C -->|Yes| D["Open the seller form"]
+    C -->|No| E["Add an item and review the cart"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Compare the cart badge, drawer quantity and checkout summary after changing quantity. Verify seller access separately with a customer session. The API must enforce ownership.
 
 ## Tech stack
 

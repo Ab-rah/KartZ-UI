@@ -1,37 +1,54 @@
+# KartZ Storefront — E-commerce Web UI
 
+The customer- and seller-facing web front end for the KartZ commerce platform: browse and search products, manage a cart, check out, view orders, and (as a seller) add and manage products. It talks to the KartZ Django REST API over JWT-authenticated requests.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+> Live demo: https://kart-z-ui.vercel.app/
 
-## Deployed on Vercel;
-https://kart-z-ui.vercel.app/
+## Features
 
-## Getting Started
+- **Storefront** — product catalogue with category filtering and search, product cards with wishlist toggling.
+- **Cart** — global cart state via React Context, synced with the API (add, update quantity, remove) with a slide-out cart drawer.
+- **Auth** — sign-up/login against the API's JWT endpoints; Axios interceptors attach the access token and transparently refresh it on expiry (with a request queue while refreshing).
+- **Orders** — order history page for the signed-in user.
+- **Seller tools** — add-product form and seller product management pages.
+- **Checkout** — mock payment flow producing an itemised receipt (no real payment provider wired up yet).
 
-First, run the development server:
+## Architecture
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```mermaid
+flowchart LR
+    B[Browser] --> NX[Next.js App Router pages]
+    NX --> CTX[CartContext]
+    NX --> AX[Axios client<br/>JWT + refresh interceptor]
+    CTX --> AX
+    AX --> API[KartZ Commerce API<br/>Django REST + SimpleJWT]
+    AX -.-> LS[(localStorage tokens)]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Axios · TanStack React Query · Lucide icons · date-fns
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Getting started
 
-## Learn More
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+The API base URL is set in `src/lib/api.ts` and currently points at the deployed KartZ backend; point it at `http://localhost:8000/api` to develop against a local backend.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/app/         routes: products, checkout, orders, login, signup, seller/*
+src/components/  Navbar, CartDrawer, product form, providers
+src/contexts/    CartContext (cart state + API sync)
+src/lib/         api.ts (Axios + JWT refresh), queryClient.ts
+```
 
+## Status & limitations
 
+- Checkout payment is **mocked** in the UI; the backend likewise records a mock payment. No real money moves.
+- Tokens are stored in `localStorage` — convenient for a demo; a production build should prefer httpOnly cookies.
+- Companion repo: **KartZ** (Django REST backend).

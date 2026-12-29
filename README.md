@@ -8,6 +8,12 @@ The customer- and seller-facing web front end for the KartZ commerce platform: b
 
 [Project guide and source map](./project.md)
 
+## Implementation notes
+
+A token expiry can affect several requests at once. The Axios interceptor uses a refresh flag, a retry marker and a pending queue. Test one failed refresh with two pending requests and check that neither remains unresolved.
+
+[Inspect api.ts](./src/lib/api.ts)
+
 ## Features
 
 - **Storefront** — product catalogue with category filtering and search, product cards with wishlist toggling.
@@ -19,27 +25,15 @@ The customer- and seller-facing web front end for the KartZ commerce platform: b
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    B[Browser] --> NX[Next.js App Router pages]
-    NX --> CTX[CartContext]
-    NX --> AX[Axios client<br/>JWT + refresh interceptor]
-    CTX --> AX
-    AX --> API[KartZ Commerce API<br/>Django REST + SimpleJWT]
-    AX -.-> LS[(localStorage tokens)]
-```
+![KartZ-UI — Architecture](docs/diagrams/readme-1.png)
+
+[Open full-size diagram](docs/diagrams/readme-1.png) · [Mermaid source](docs/diagrams/readme-1.mmd)
 
 ## Workflow and verification
 
-```mermaid
-flowchart TD
-    A(["Browse the catalogue"]) --> B["Choose a task"]
-    B --> C{"Managing inventory?"}
-    C -->|Yes| D["Open the seller form"]
-    C -->|No| E["Add an item and review the cart"]
-    style A fill:#164e63,color:#fff,stroke:#0891b2
-    style C fill:#fef3c7,color:#78350f,stroke:#b45309
-```
+![KartZ-UI — Workflow and verification](docs/diagrams/readme-2.png)
+
+[Open full-size diagram](docs/diagrams/readme-2.png) · [Mermaid source](docs/diagrams/readme-2.mmd)
 
 **Suggested check** — Compare the cart badge, drawer quantity and checkout summary after changing quantity. Verify seller access separately with a customer session. The API must enforce ownership.
 

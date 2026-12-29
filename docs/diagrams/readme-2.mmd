@@ -1,0 +1,7 @@
+flowchart TD
+    A(["Browse the catalogue"]) --> B["Choose a task"]
+    B --> C{"Managing inventory?"}
+    C -->|Yes| D["Open the seller form"]
+    C -->|No| E["Add an item and review the cart"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309

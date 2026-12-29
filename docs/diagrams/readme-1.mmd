@@ -1,0 +1,7 @@
+flowchart TD
+    B[Browser] --> NX[Next.js App Router pages]
+    NX --> CTX[CartContext]
+    NX --> AX[Axios client<br/>JWT + refresh interceptor]
+    CTX --> AX
+    AX --> API[KartZ Commerce API<br/>Django REST + SimpleJWT]
+    AX -.-> LS[(localStorage tokens)]
